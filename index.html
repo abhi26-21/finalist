@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balanced Roadmap: DSA Daily + Frontend → Backend → Advanced</title>
+  <style>
+    :root {
+      --bg: #0f1220;
+      --panel: #151932;
+      --muted: #8a93b2;
+      --text: #e7ecff;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --card: #1a1f3f;
+      --ring: rgba(124, 92, 255, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: radial-gradient(1200px 800px at 80% -10%, #1a2250 0%, var(--bg) 40%), var(--bg); color: var(--text); }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px); background: linear-gradient(180deg, rgba(15,18,32,0.9), rgba(15,18,32,0.6)); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .wrap { max-width: 1200px; padding: 18px 20px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.2px; }
+    .sub { color: var(--muted); font-size: 13px; }
+
+    .controls { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; margin-top: 12px; }
+    .controls > * { border: 1px solid rgba(255,255,255,0.08); background: var(--panel); color: var(--text); border-radius: 12px; padding: 10px 12px; }
+    select, button, input[type="search"] { font: inherit; }
+    button { cursor: pointer; transition: transform 0.05s ease; }
+    button:hover { transform: translateY(-1px); }
+
+    .grid { max-width: 1200px; margin: 18px auto; padding: 0 20px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+
+    .card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00)), var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; box-shadow: 0 0 0 1px rgba(124,92,255,0.1), 0 10px 30px rgba(0,0,0,0.25); }
+    .card h3 { margin: 6px 0 6px; font-size: 16px; letter-spacing: 0.3px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; border: 1px solid rgba(255,255,255,0.14); color: var(--muted); }
+    .pill b { color: var(--text); font-weight: 600; }
+
+    .progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 10px 0 2px; }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .25s ease; }
+
+    details { margin-top: 8px; }
+    details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+    details > summary::marker { display: none; }
+
+    .tasks { margin-top: 10px; display: grid; gap: 8px; }
+    .task { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); }
+    .task small { color: var(--muted); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .foot button { background: var(--panel); border: 1px solid rgba(255,255,255,0.1); padding: 8px 10px; border-radius: 10px; }
+
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .legend .tag { font-size: 11px; padding: 4px 8px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; color: var(--muted); }
+
+    .cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(180deg, rgba(34, 211, 238, 0.08), rgba(124, 92, 255, 0.08)); }
+    .muted { color: var(--muted); }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; padding: 2px 6px; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; background: rgba(255,255,255,0.06); }
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Balanced Study Planner — DSA Daily + Frontend → Backend → Advanced</h1>
+      <div class="sub">Phased schedule based on: <span class="kbd">Phase 1 (2 mo) Frontend</span> → <span class="kbd">Phase 2 (2 mo) Backend</span> → <span class="kbd">Phase 3 (2 mo) Advanced</span>. Your progress is saved locally.</div>
+
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search topics (e.g., Recursion, Spring Boot, Grid)..." />
+        <select id="phase">
+          <option value="all">All Phases</option>
+          <option value="1">Phase 1 — Frontend + DSA</option>
+          <option value="2">Phase 2 — Backend + DSA</option>
+          <option value="3">Phase 3 — Advanced + Projects</option>
+        </select>
+        <button id="expandAll">Expand All</button>
+        <button id="collapseAll">Collapse All</button>
+      </div>
+
+      <div class="legend">
+        <div class="tag">💡 Daily DSA block included in every week</div>
+        <div class="tag">🎨 Frontend focus (Phase 1)</div>
+        <div class="tag">💻 Backend focus (Phase 2)</div>
+        <div class="tag">🚀 Advanced/Projects (Phase 3)</div>
+      </div>
+
+      <div class="foot">
+        <div>
+          <button id="exportBtn">Export Progress</button>
+          <button id="importBtn">Import Progress</button>
+          <input id="importFile" type="file" accept="application/json" class="hidden" />
+          <button id="resetBtn" title="Clear all checkboxes">Reset</button>
+        </div>
+        <div class="cta">
+          <span>Total Progress:</span>
+          <b id="totalProgress">0%</b>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <script>
+    // ---- DATA MODEL ----
+    // 24 weeks total (6 months): Phase 1 (1-8), Phase 2 (9-16), Phase 3 (17-24)
+    const DSA_ROTATION = [
+      "Arrays & Basic Math",
+      "Strings & Sliding Window",
+      "Linked Lists",
+      "Stacks & Queues",
+      "Recursion & Backtracking",
+      "Sorting & Searching",
+      "Trees & BST",
+      "Graphs & BFS/DFS",
+      "Dynamic Programming — 1",
+      "Dynamic Programming — 2",
+      "Greedy & Heaps",
+      "Mixed Practice & Mock"
+    ];
+
+    const WEEKS = [
+      // Phase 1 — Frontend (Weeks 1-8)
+      { w:1, p:1, title:"HTML Foundations", focus:"🎨 Frontend", items:[
+        "DSA (daily, 60–90m): "+DSA_ROTATION[0],
+        "HTML syntax, structure, semantic tags",
+        "Forms, inputs, labels, accessibility basics",
+        "Mini project: Personal profile page"
+      ]},
+      { w:2, p:1, title:"CSS Basics", focus:"🎨 Frontend", items:[
+        "DSA (daily): "+DSA_ROTATION[1],
+        "Selectors, cascade, box model, units",
+        "Typography, colors, spacing systems",
+        "Mini project: Style Week-1 profile nicely"
+      ]},
+      { w:3, p:1, title:"Layout Mastery", focus:"🎨 Frontend", items:[
+        "DSA (daily): "+DSA_ROTATION[2],
+        "Flexbox deep dive",
+        "CSS Grid deep dive",
+        "Mini project: Responsive 3-section landing page"
+      ]},
+      { w:4, p:1, title:"Responsive & Utilities", focus:"🎨 Frontend", items:[
+        "DSA (daily): "+DSA_ROTATION[3],
+        "Media queries, mobile-first",
+        "Reusable utility classes, BEM naming",
+        "Mini project: Product features page"
+      ]},
+      { w:5, p:1, title:"JavaScript Core I", focus:"🎨 Frontend", items:[
+        "DSA (daily): "+DSA_ROTATION[4],
+        "Types, scope, functions, arrays & objects",
+        "DOM querying & events",
+        "Mini project: Interactive FAQ / Modal"
+      ]},
+      { w:6, p:1, title:"JavaScript Core II", focus:"🎨 Frontend", items:[
+        "DSA (daily): "+DSA_ROTATION[5],
+        "Asynchronous JS: callbacks, promises, async/await",
+        "Fetch basics (use public APIs only for practice)",
+        "Mini project: Weather or Movies browser (API)"
+      ]},
+      { w:7, p:1, title:"Tooling & Best Practices", focus:"🎨 Frontend", items:[
+        "DSA (daily): "+DSA_ROTATION[6],
+        "NPM scripts, simple bundling (Vite/Parcel concept)",
+        "Git & GitHub workflow (branches, PR mindset)",
+        "Mini project: Portfolio v1 (multi-page)"
+      ]},
+      { w:8, p:1, title:"Frontend Review & Projects", focus:"🎨 Frontend", items:[
+        "DSA (daily): "+DSA_ROTATION[7],
+        "Refactor portfolio, polish UI/UX",
+        "Accessibility & performance basics (Lighthouse)",
+        "Project: Responsive portfolio v2 (host on Vercel)"
+      ]},
+
+      // Phase 2 — Backend (Weeks 9-16)
+      { w:9, p:2, title:"Java Foundations", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[8],
+        "Java syntax, OOP pillars, packages",
+        "Exceptions, I/O, basic unit tests (JUnit)",
+        "Mini project: CLI utility (notes/tasks)"
+      ]},
+      { w:10, p:2, title:"Collections & Generics", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[9],
+        "List, Set, Map internals & complexity",
+        "Streams, lambdas, functional style",
+        "Mini project: In-memory repo for tasks"
+      ]},
+      { w:11, p:2, title:"SQL + JDBC", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[10],
+        "Relational design, keys, joins, indexes",
+        "JDBC with MySQL; CRUD",
+        "Mini project: CLI CRUD with DB"
+      ]},
+      { w:12, p:2, title:"Spring Boot Basics", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[11],
+        "Boot project structure, Controllers & Services",
+        "REST endpoints + validation",
+        "Mini project: Todo API"
+      ]},
+      { w:13, p:2, title:"Data Layer", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[0],
+        "Spring Data JPA, repositories, pagination",
+        "Entity relationships, migrations (Flyway)",
+        "Extend: Todo API with persistence"
+      ]},
+      { w:14, p:2, title:"Security & Auth", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[1],
+        "Spring Security basics, password hashing",
+        "JWT authentication",
+        "Mini project: Auth service + protected routes"
+      ]},
+      { w:15, p:2, title:"Integration with Frontend", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[2],
+        "CORS, fetch from frontend, state handling",
+        "Error handling & logging",
+        "Project: Blog App (FE+BE)"
+      ]},
+      { w:16, p:2, title:"Testing & Clean Code", focus:"💻 Backend", items:[
+        "DSA (daily): "+DSA_ROTATION[3],
+        "JUnit + Mockito, test pyramids",
+        "Clean architecture, DTOs, mappers",
+        "Harden Blog App (tests + refactor)"
+      ]},
+
+      // Phase 3 — Advanced & Projects (Weeks 17-24)
+      { w:17, p:3, title:"DB Mastery & Indexing", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[4],
+        "Advanced SQL (CTE, window funcs)",
+        "Indexes & query plans",
+        "Optimize Blog/Todo schemas"
+      ]},
+      { w:18, p:3, title:"Caching & Performance", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[5],
+        "Caching (in-memory), pagination strategies",
+        "Rate limiting basics",
+        "Add caching to your API"
+      ]},
+      { w:19, p:3, title:"Files & Media", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[6],
+        "File uploads/downloads, validation",
+        "Presigned URLs concept",
+        "Enhance project with media"
+      ]},
+      { w:20, p:3, title:"Deployment", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[7],
+        "Build & deploy BE (Render/Render alt)",
+        "Deploy FE (Vercel), env vars",
+        "Add health checks & monitoring"
+      ]},
+      { w:21, p:3, title:"End-to-End Project I", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[8],
+        "Plan Capstone (requirements, ERD, API spec)",
+        "Start implementation (Auth, Users)",
+        "Repo hygiene & issues board"
+      ]},
+      { w:22, p:3, title:"End-to-End Project II", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[9],
+        "Complete core features",
+        "Add testing & docs",
+        "Prepare demo data & seeders"
+      ]},
+      { w:23, p:3, title:"Interview Prep Sprint", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[10],
+        "Top 100 questions recap",
+        "System design (basics for SWE)",
+        "Mock interview & resume polish"
+      ]},
+      { w:24, p:3, title:"Polish & Showcase", focus:"🚀 Advanced", items:[
+        "DSA (daily): "+DSA_ROTATION[11],
+        "Refactor, optimize, fix bugs",
+        "Write README + video demo",
+        "Publish portfolio & LinkedIn post"
+      ]},
+    ];
+
+    // ---- RENDERING ----
+    const grid = document.getElementById('grid');
+    const phaseSel = document.getElementById('phase');
+    const search = document.getElementById('search');
+
+    function cardTemplate(week) {
+      const id = `week-${week.w}`;
+      const checkedCount = getCheckedCount(id);
+      const total = week.items.length;
+      const pct = Math.round((checkedCount / total) * 100);
+      return `
+        <article class="card" data-week="${week.w}" data-phase="${week.p}" data-title="${(week.title+" "+week.items.join(" ")).toLowerCase()}">
+          <div class="pill">Week <b>${week.w}</b> · Phase <b>${week.p}</b> · <span>${week.focus}</span></div>
+          <h3>${week.title}</h3>
+
+          <div class="progress" aria-label="progress"><div class="bar" style="width:${pct}%"></div></div>
+          <div class="muted" style="font-size:12px;margin-bottom:6px">${pct}% complete</div>
+
+          <details>
+            <summary><span class="kbd">Tasks</span></summary>
+            <div class="tasks">
+              ${week.items.map((t, i)=>taskTemplate(id, i, t)).join('')}
+            </div>
+          </details>
+
+          <div class="foot">
+            <span class="muted">Tip: Aim for <b>DSA daily</b> + focus block.</span>
+            <button onclick="clearWeek('${id}')">Reset Week</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function taskTemplate(weekId, idx, text) {
+      const tid = `${weekId}-t${idx}`;
+      const checked = load(tid) ? 'checked' : '';
+      return `
+        <label class="task">
+          <input type="checkbox" id="${tid}" ${checked} onchange="onTick('${weekId}', ${idx})" />
+          <div>
+            <div>${text}</div>
+            <small>Mark done when you complete this item.</small>
+          </div>
+          <span></span>
+        </label>
+      `;
+    }
+
+    function render() {
+      grid.innerHTML = WEEKS.map(cardTemplate).join('');
+      updateTotalProgress();
+      applyFilters();
+    }
+
+    // ---- STORAGE ----
+    const KEY = 'abhiram-balanced-roadmap-v1';
+    function loadAll() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+    function saveAll(obj) { localStorage.setItem(KEY, JSON.stringify(obj)); }
+    function load(id) { return loadAll()[id]; }
+    function save(id, val) { const o = loadAll(); o[id] = !!val; saveAll(o); }
+
+    function getCheckedCount(weekId) {
+      const week = WEEKS.find(w => `week-${w.w}` === weekId);
+      if (!week) return 0;
+      return week.items.reduce((acc, _, i)=> acc + (load(`${weekId}-t${i}`) ? 1 : 0), 0);
+    }
+
+    function onTick(weekId, idx) {
+      const id = `${weekId}-t${idx}`;
+      const el = document.getElementById(id);
+      save(id, el.checked);
+      updateWeekProgress(Number(weekId.replace('week-','')));
+      updateTotalProgress();
+    }
+
+    function clearWeek(weekId) {
+      const all = loadAll();
+      Object.keys(all).forEach(k => { if (k.startsWith(weekId+'-')) delete all[k]; });
+      saveAll(all);
+      render();
+    }
+
+    function resetAll() {
+      localStorage.removeItem(KEY);
+      render();
+    }
+
+    // ---- PROGRESS ----
+    function updateWeekProgress(weekNumber) {
+      const week = WEEKS.find(w => w.w === weekNumber);
+      if (!week) return;
+      const id = `week-${week.w}`;
+      const total = week.items.length;
+      const done = getCheckedCount(id);
+      const pct = Math.round((done/total)*100);
+      const card = document.querySelector(`[data-week="${week.w}"]`);
+      if (!card) return;
+      const bar = card.querySelector('.bar');
+      const label = card.querySelector('.muted');
+      if (bar) bar.style.width = pct + '%';
+      if (label) label.textContent = `${pct}% complete`;
+    }
+
+    function updateTotalProgress() {
+      const totals = WEEKS.map(w => ({ total: w.items.length, done: getCheckedCount(`week-${w.w}`) }));
+      const done = totals.reduce((a,b)=>a+b.done,0);
+      const total = totals.reduce((a,b)=>a+b.total,0);
+      const pct = total ? Math.round((done/total)*100) : 0;
+      document.getElementById('totalProgress').textContent = pct + '%';
+    }
+
+    // ---- FILTERS & SEARCH ----
+    function applyFilters() {
+      const phase = phaseSel.value;
+      const q = (search.value || '').toLowerCase().trim();
+      document.querySelectorAll('.card').forEach(card => {
+        const matchPhase = (phase === 'all') || (String(card.dataset.phase) === phase);
+        const matchText = !q || card.dataset.title.includes(q);
+        card.style.display = (matchPhase && matchText) ? '' : 'none';
+      });
+    }
+
+    phaseSel.addEventListener('change', applyFilters);
+    search.addEventListener('input', applyFilters);
+
+    // ---- EXPAND/COLLAPSE ----
+    document.getElementById('expandAll').addEventListener('click', ()=>{
+      document.querySelectorAll('details').forEach(d => d.open = true);
+    });
+    document.getElementById('collapseAll').addEventListener('click', ()=>{
+      document.querySelectorAll('details').forEach(d => d.open = false);
+    });
+
+    // ---- EXPORT/IMPORT ----
+    document.getElementById('exportBtn').addEventListener('click', ()=>{
+      const data = localStorage.getItem(KEY) || '{}';
+      const blob = new Blob([data], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'balanced-roadmap-progress.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    const importFile = document.getElementById('importFile');
+    document.getElementById('importBtn').addEventListener('click', ()=> importFile.click());
+    importFile.addEventListener('change', async (e)=>{
+      const file = e.target.files[0]; if (!file) return;
+      const text = await file.text();
+      try { const obj = JSON.parse(text); saveAll(obj); render(); }
+      catch { alert('Invalid file.'); }
+      finally { importFile.value = ''; }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      if (confirm('Reset all progress?')) resetAll();
+    });
+
+    // Initialize
+    render();
+  </script>
+</body>
+</html>
